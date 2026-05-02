@@ -3,7 +3,7 @@
  * Handles multi-turn conversations with intelligent routing
  */
 
-import { createOpenAIClient, buildSystemPrompt, classifyMessage } from './openai-assistant';
+import { getOpenAIClient, buildSystemPrompt, classifyMessage } from './openai-assistant';
 
 // Conversation state machine
 export type ConversationState = 
@@ -56,7 +56,7 @@ export async function processMessage(
   context: ConversationContext,
   userMessage: string
 ): Promise<{ response: string; updatedContext: ConversationContext; shouldEscalate: boolean }> {
-  const client = createOpenAIClient();
+  const client = getOpenAIClient();
   const intent = classifyMessage(userMessage);
   
   // Update context with new message

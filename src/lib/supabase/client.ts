@@ -1,8 +1,46 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, SupabaseClient } from '@supabase/supabase-js'
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || ''
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
+// Lazy initialization - client created on first use, not at module load time
+let cachedClient: SupabaseClient | null = null;
 
+function getSupabaseUrl(): string {
+  return process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+}
+
+function getSupabaseAnonKey(): string {
+  return process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+}
+
+export function getSupabaseClient(): SupabaseClient {
+  if (cachedClient) {
+    return cachedClient;
+  }
+
+  const supabaseUrl = getSupabaseUrl();
+  const supabaseAnonKey = getSupabaseAnonKey();
+  
+  // During build time, don't fail - use placeholder
+  if (!supabaseUrl || !supabaseAnonKey) {
+    if (process.env.NODE_ENV === 'production' && process.env.VERCEL === 'true') {
+      console.warn('Supabase credentials not set during build - using placeholder');
+    }
+    // Create client with placeholder values - actual calls will fail with proper error
+    cachedClient = createClient('https://placeholder.supabase.co', 'placeholder-key');
+    return cachedClient;
+  }
+  
+  cachedClient = createClient(supabaseUrl, supabaseAnonKey);
+  return cachedClient;
+}
+
+// Export supabase with lazy initialization for backward compatibility
+export const supabase = {
+  get auth() { return getSupabaseClient().auth; },
+  get from() { return getSupabaseClient().from.bind(getSupabaseClient()); },
+  get rpc() { return getSupabaseClient().rpc.bind(getSupabaseClient()); },
+} as Pick<SupabaseClient, 'auth' | 'from' | 'rpc'>;
+
+// Re-export types
 export type Json =
   | string
   | number
@@ -10,8 +48,6 @@ export type Json =
   | null
   | { [key: string]: Json | undefined }
   | Json[]
-
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
 // Auth helpers
 export async function signUp(email: string, password: string, name: string) {

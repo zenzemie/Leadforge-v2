@@ -1,12 +1,45 @@
 import Stripe from 'stripe';
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error('STRIPE_SECRET_KEY is not defined in environment variables');
+// Lazy initialization - client created on first use, not at module load time
+let cachedStripe: Stripe | null = null;
+
+export function getStripe(): Stripe {
+  if (cachedStripe) {
+    return cachedStripe;
+  }
+
+  const apiKey = process.env.STRIPE_SECRET_KEY;
+  
+  // During build time, don't throw - let runtime handle missing key
+  if (!apiKey) {
+    if (process.env.NODE_ENV === 'production' && process.env.VERCEL === 'true') {
+      console.warn('STRIPE_SECRET_KEY not set during build - using placeholder');
+    }
+    // Return client with placeholder - actual calls will fail with proper error
+    cachedStripe = new Stripe('placeholder-during-build', {
+      apiVersion: '2025-02-24.acacia',
+      typescript: true,
+    });
+    return cachedStripe;
+  }
+  
+  cachedStripe = new Stripe(apiKey, {
+    apiVersion: '2025-02-24.acacia',
+    typescript: true,
+  });
+  return cachedStripe;
 }
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: '2025-02-24.acacia', // Use a stable version or latest available
-  typescript: true,
+// Alias for backward compatibility
+export const getStripeClient = getStripe;
+
+// Lazy stripe proxy - use getStripe() for actual calls, this is for backward compatibility
+// This allows `import { stripe } from '@/lib/stripe'` to work while still being lazy
+export const stripe = new Proxy({} as Stripe, {
+  get(_target, prop) {
+    const client = getStripe();
+    return (client as any)[prop];
+  },
 });
 
 export const PLANS = {

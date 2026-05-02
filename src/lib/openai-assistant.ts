@@ -110,13 +110,35 @@ export const PRICING_TIERS = {
   enterprise: { setup: 'Custom', monthly: 'Custom', target: '10+ employees' },
 };
 
-// Create OpenAI client
-export function createOpenAIClient() {
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) {
-    throw new Error('OPENAI_API_KEY environment variable is not set');
+// Create OpenAI client - lazy initialization to prevent build-time errors
+let cachedClient: OpenAI | null = null;
+
+export function createOpenAIClient(): OpenAI {
+  // Return cached client if available
+  if (cachedClient) {
+    return cachedClient;
   }
-  return new OpenAI({ apiKey });
+
+  const apiKey = process.env.OPENAI_API_KEY;
+  
+  // During build time, return a mock client that will fail gracefully at runtime
+  if (!apiKey) {
+    if (process.env.NODE_ENV === 'production' && process.env.VERCEL === 'true') {
+      // On Vercel build, don't throw - let runtime handle missing key
+      console.warn('OPENAI_API_KEY not set during build - using placeholder');
+    }
+    // Return client with placeholder - actual calls will fail with proper error
+    cachedClient = new OpenAI({ apiKey: apiKey || 'placeholder-during-build' });
+    return cachedClient;
+  }
+  
+  cachedClient = new OpenAI({ apiKey });
+  return cachedClient;
+}
+
+// Get or create client - alias for convenience
+export function getOpenAIClient(): OpenAI {
+  return createOpenAIClient();
 }
 
 // Build system prompt with industry knowledge

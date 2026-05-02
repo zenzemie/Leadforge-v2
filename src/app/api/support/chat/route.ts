@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import OpenAI from 'openai'
+import { getOpenAIClient } from '@/lib/openai-assistant'
 
 // This would ideally fetch from the database
 const MOCK_KB = [
@@ -21,9 +21,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Message is required' }, { status: 400 })
     }
 
-    const openai = new OpenAI({
-      apiKey: process.env.OPENAI_API_KEY
-    })
+    // Get OpenAI client with lazy initialization
+    const openai = getOpenAIClient()
 
     // Search KB (Simple keyword match)
     const relevantDocs = MOCK_KB.filter(doc => 

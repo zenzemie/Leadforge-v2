@@ -5,7 +5,7 @@
  */
 
 import OpenAI from 'openai';
-import { createOpenAIClient, INDUSTRY_KNOWLEDGE } from './openai-assistant';
+import { getOpenAIClient, INDUSTRY_KNOWLEDGE } from './openai-assistant';
 
 export type OutreachChannel = 'email' | 'linkedin' | 'sms' | 'whatsapp';
 
@@ -39,10 +39,18 @@ export interface LeadData {
 }
 
 export class OutreachEngine {
-  private openai: OpenAI;
+  // Lazy initialization - client created on first use, not during construction
+  private openai: OpenAI | null = null;
 
   constructor() {
-    this.openai = createOpenAIClient();
+    // No longer initializes OpenAI client here - lazy initialization
+  }
+
+  private getOpenAI(): OpenAI {
+    if (!this.openai) {
+      this.openai = getOpenAIClient();
+    }
+    return this.openai;
   }
 
   /**
@@ -86,7 +94,7 @@ export class OutreachEngine {
       If it's an email, include a "Subject:" line at the top.
     `;
 
-    const response = await this.openai.chat.completions.create({
+    const response = await this.getOpenAI().chat.completions.create({
       model: 'gpt-4o',
       messages: [
         { role: 'system', content: 'You are an expert in psychological sales outreach.' },
@@ -158,7 +166,7 @@ export class OutreachEngine {
   }
 
   private async analyzeResponse(content: string) {
-    const response = await this.openai.chat.completions.create({
+    const response = await this.getOpenAI().chat.completions.create({
       model: 'gpt-4o',
       messages: [
         { role: 'system', content: 'Analyze the sentiment and intent of this sales prospect reply.' },
