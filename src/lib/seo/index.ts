@@ -5,6 +5,8 @@
  * for dominating local AI sales searches.
  */
 
+import { SEO_INDUSTRIES, SEO_LOCATIONS } from './niche-pages'
+
 export { SEO_INDUSTRIES, SEO_LOCATIONS, generateNichePages, getTotalPageCount } from './niche-pages'
 export type { NichePageConfig, IndustrySlug, LocationSlug } from './niche-pages'
 

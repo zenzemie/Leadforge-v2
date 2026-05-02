@@ -1,10 +1,10 @@
 'use client'
 
 import React, { useState } from 'react'
+import Link from 'next/link'
 import { 
   getRealEstateMarket, 
-  realEstateFAQ, 
-  type RealEstateMarket 
+  realEstateFAQ 
 } from '@/lib/seo/real-estate-content'
 import { generateOrganizationSchema, generateFAQSchema } from '@/lib/seo/schema'
 
@@ -46,7 +46,7 @@ export default function RealEstateNichePage({ locationSlug }: RealEstateNichePag
     // Simulate API call
     setTimeout(() => {
       setIsSubmitting(false)
-      alert('Thanks! We\'ll be in touch within 24 hours.')
+      alert("Thanks! We'll be in touch within 24 hours.")
     }, 1500)
   }
 
@@ -84,16 +84,16 @@ export default function RealEstateNichePage({ locationSlug }: RealEstateNichePag
               <span className="text-xl font-bold">LeadForge AI</span>
             </div>
             <div className="hidden md:flex items-center gap-8">
-              <a href="#features" className="text-sm text-zinc-400 hover:text-white transition-colors">Features</a>
-              <a href="#proof" className="text-sm text-zinc-400 hover:text-white transition-colors">Results</a>
-              <a href="#pricing" className="text-sm text-zinc-400 hover:text-white transition-colors">Pricing</a>
+              <Link href="#features" className="text-sm text-zinc-400 hover:text-white transition-colors">Features</Link>
+              <Link href="#proof" className="text-sm text-zinc-400 hover:text-white transition-colors">Results</Link>
+              <Link href="#pricing" className="text-sm text-zinc-400 hover:text-white transition-colors">Pricing</Link>
             </div>
-            <a 
+            <Link 
               href="#demo" 
               className="px-5 py-2.5 bg-white text-black text-sm font-bold rounded-full hover:bg-zinc-200 transition-all"
             >
               Get Early Access
-            </a>
+            </Link>
           </div>
         </nav>
 
@@ -116,7 +116,7 @@ export default function RealEstateNichePage({ locationSlug }: RealEstateNichePag
               <h1 className="text-5xl md:text-7xl font-black mb-6 leading-[0.9] tracking-tight">
                 {market.heroHeadline.split('\n').map((line, i) => (
                   <span key={i}>
-                    {i === 1 ? <span className="text-forge-gold">{line}</span> : line}
+                    {i === 1 ? <span className="text-forge-gold">{line}</span> : <>{line}</>}
                     <br />
                   </span>
                 ))}
@@ -186,7 +186,7 @@ export default function RealEstateNichePage({ locationSlug }: RealEstateNichePag
                 Why Top {market.city} Agents Are <span className="text-forge-gold">Switching to AI</span>
               </h2>
               <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
-                The old way of lead follow-up is costing you deals. Here's what you're losing:
+                The old way of lead follow-up is costing you deals. Here&apos;s what you&rsquo;re losing:
               </p>
             </div>
 
@@ -219,7 +219,7 @@ export default function RealEstateNichePage({ locationSlug }: RealEstateNichePag
                   AI That Works While You Close Deals
                 </h2>
                 <p className="text-xl text-zinc-400 mb-10 leading-relaxed">
-                  LeadForge AI doesn't replace you—it amplifies you. Handle twice the volume with half the effort.
+                  LeadForge AI doesn&apos;t replace you&mdash;it amplifies you. Handle twice the volume with half the effort.
                 </p>
                 
                 <ul className="space-y-5">
@@ -272,7 +272,7 @@ export default function RealEstateNichePage({ locationSlug }: RealEstateNichePag
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div>
                 <blockquote className="text-4xl md:text-5xl font-black leading-tight">
-                  "{market.localProof.quote.split('"')[1]}"
+                  &quot;{market.localProof.quote.split('"')[1]}&quot;
                 </blockquote>
               </div>
               <div>
@@ -521,9 +521,9 @@ export default function RealEstateNichePage({ locationSlug }: RealEstateNichePag
               <span className="text-xl font-bold">LeadForge AI</span>
             </div>
             <div className="flex gap-8 text-sm text-zinc-500">
-              <a href="/privacy" className="hover:text-white transition-colors">Privacy</a>
-              <a href="/terms" className="hover:text-white transition-colors">Terms</a>
-              <a href="/contact" className="hover:text-white transition-colors">Contact</a>
+              <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+              <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
+              <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
             </div>
             <p className="text-zinc-600 text-sm">
               © 2024 LeadForge AI. All rights reserved.

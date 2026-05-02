@@ -166,7 +166,6 @@ export const SEO_LOCATIONS = {
   'atlanta': { city: 'Atlanta', state: 'GA', zip: '30301', metro: 'Atlanta', population: '500K' },
   'las-vegas': { city: 'Las Vegas', state: 'NV', zip: '89101', metro: 'Las Vegas', population: '650K' },
   'portland': { city: 'Portland', state: 'OR', zip: '97201', metro: 'Portland', population: '650K' },
-  'miami': { city: 'Miami', state: 'FL', zip: '33101', metro: 'Miami', population: '450K' },
 } as const
 
 // Generate all page combinations
@@ -185,7 +184,7 @@ export interface NichePageConfig {
 export function generateNichePages(): NichePageConfig[] {
   const pages: NichePageConfig[] = []
   
-  for (const [industryKey, industry] of Object.entries(SEO_INDUSTRIES)) {
+  for (const [, industry] of Object.entries(SEO_INDUSTRIES)) {
     for (const [locationKey, location] of Object.entries(SEO_LOCATIONS)) {
       const slug = `${industry.slug}-${locationKey}`
       const url = `/${industry.slug}/${locationKey}`
