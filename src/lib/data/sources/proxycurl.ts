@@ -64,16 +64,13 @@ export class ProxycurlClient {
    * Fetch detailed LinkedIn profile
    */
   async getProfile(profileUrl: string): Promise<ProxycurlProfile | null> {
-    const response = await fetch(`${this.baseUrl}`, {
+    const facets = ['experience', 'education', 'skills'].join(',');
+    const url = `${this.baseUrl}?url=${encodeURIComponent(profileUrl)}&personal_email=optional&personal_phone_number=optional&facets=${facets}`;
+    
+    const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Authorization': `Bearer ${this.apiKey}`,
-      },
-      params: {
-        url: profileUrl,
-        personal_email: 'optional',
-        personal_phone_number: 'optional',
-        facets: ['experience', 'education', 'skills'].join(','),
       },
     })
 
@@ -119,15 +116,12 @@ export class ProxycurlClient {
    * Fetch LinkedIn company profile
    */
   async getCompany(companyUrl: string): Promise<ProxycurlCompany | null> {
-    const response = await fetch(`${this.baseUrl}/company`, {
+    const url = `${this.baseUrl}/company?url=${encodeURIComponent(companyUrl)}&categories=true&founded=true`;
+    
+    const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Authorization': `Bearer ${this.apiKey}`,
-      },
-      params: {
-        url: companyUrl,
-        categories: 'true',
-        founded: 'true',
       },
     })
 
@@ -157,14 +151,12 @@ export class ProxycurlClient {
    * Get company employee list
    */
   async getCompanyEmployees(companyUrl: string, maxResults = 10): Promise<ProxycurlProfile[]> {
-    const response = await fetch(`${this.baseUrl}/company/employees`, {
+    const url = `${this.baseUrl}/company/employees?url=${encodeURIComponent(companyUrl)}&max_results=${maxResults}`;
+    
+    const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Authorization': `Bearer ${this.apiKey}`,
-      },
-      params: {
-        url: companyUrl,
-        max_results: maxResults,
       },
     })
 

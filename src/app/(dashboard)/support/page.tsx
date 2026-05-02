@@ -138,6 +138,7 @@ export default function SupportPage() {
           ))}
         </div>
       </div>
+    </div>
     </DashboardLayout>
   )
 }
