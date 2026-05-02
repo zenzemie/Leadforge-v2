@@ -1,5 +1,41 @@
 import { Lead } from '@/types';
 import { RESTAURANT_SEQUENCE } from './outreach-engine';
+import { LeadScoringService, ScoringFactors } from './data/lead-scoring';
+
+const scoringService = new LeadScoringService();
+
+/**
+ * Takes a raw lead and its discovery factors, scores it, and triggers outreach if qualified
+ */
+export async function scoreAndProcessLead(
+  lead: Partial<Lead>,
+  factors: ScoringFactors,
+  websiteSnippet?: string
+) {
+  console.log(`Scoring lead: ${lead.name} (${lead.company})`);
+  
+  const scoringResult = await scoringService.scoreLead(lead, factors, websiteSnippet);
+  
+  const enrichedLead: Lead = {
+    ...lead,
+    score: scoringResult.finalScore,
+    notes: scoringResult.qualitativeAnalysis,
+    // Add other missing fields required by Lead type
+    id: lead.id || crypto.randomUUID(),
+    userId: lead.userId || 'system',
+    status: (scoringResult.finalScore >= 70 ? 'qualified' : 'new') as any,
+    tags: [...scoringResult.painPoints, scoringResult.tier],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  } as Lead;
+
+  // Store in DB (placeholder)
+  // await supabase.from('leads').upsert(enrichedLead);
+
+  await processScoredLead(enrichedLead);
+  
+  return enrichedLead;
+}
 
 /**
  * Processes a newly scored lead and starts outreach if they meet the threshold

@@ -10,7 +10,8 @@ import {
   BarChart3, 
   Settings, 
   Rocket,
-  PlusCircle
+  PlusCircle,
+  LifeBuoy
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -19,7 +20,7 @@ const routes = [
     label: "Dashboard",
     icon: LayoutDashboard,
     href: "/dashboard",
-    color: "text-emerald-500",
+    color: "text-forge-gold",
   },
   {
     label: "Leads",
@@ -50,6 +51,12 @@ const routes = [
     icon: Settings,
     href: "/settings",
   },
+  {
+    label: "Support",
+    icon: LifeBuoy,
+    href: "/support",
+    color: "text-emerald-500",
+  },
 ];
 
 export function Sidebar() {
@@ -60,10 +67,10 @@ export function Sidebar() {
       <div className="px-3 py-2 flex-1">
         <Link href="/dashboard" className="flex items-center pl-3 mb-14">
           <div className="relative w-8 h-8 mr-4 premium-gradient rounded-lg flex items-center justify-center">
-            <Rocket className="w-5 h-5 text-white" />
+            <Rocket className="w-5 h-5 text-black" />
           </div>
           <h1 className="text-xl font-bold tracking-tight">
-            LeadForge <span className="text-emerald-500">AI</span>
+            LeadForge <span className="gold-text-gradient">AI</span>
           </h1>
         </Link>
         <div className="space-y-1">
@@ -72,7 +79,7 @@ export function Sidebar() {
               key={route.href}
               href={route.href}
               className={cn(
-                "text-sm group flex p-3 w-full justify-start font-medium cursor-pointer hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200",
+                "text-sm group flex p-3 w-full justify-start font-medium cursor-pointer hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200 relative",
                 pathname === route.href ? "text-white bg-white/10" : "text-zinc-400",
               )}
             >
@@ -83,7 +90,7 @@ export function Sidebar() {
               {pathname === route.href && (
                 <motion.div
                   layoutId="active-nav"
-                  className="absolute left-0 w-1 h-6 bg-emerald-500 rounded-r-full"
+                  className="absolute left-0 w-1 h-6 bg-forge-gold rounded-r-full"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.3 }}
@@ -94,19 +101,19 @@ export function Sidebar() {
         </div>
       </div>
       <div className="px-3 mt-auto">
-        <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 mb-4">
+        <div className="bg-forge-gold/10 border border-forge-gold/20 rounded-xl p-4 mb-4">
           <div className="flex items-center gap-x-2 mb-2">
-            <div className="p-1 bg-emerald-500 rounded-md">
-              <PlusCircle className="w-4 h-4 text-white" />
+            <div className="p-1 bg-forge-gold rounded-md text-black">
+              <PlusCircle className="w-4 h-4" />
             </div>
-            <p className="text-xs font-semibold text-emerald-500 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-forge-gold uppercase tracking-wider">
               Pro Plan
             </p>
           </div>
           <p className="text-xs text-zinc-400 mb-4">
             You have 1,240 lead credits left this month.
           </p>
-          <button className="w-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs py-2 rounded-lg font-semibold transition">
+          <button className="w-full bg-forge-gold hover:bg-forge-gold-light text-black text-xs py-2 rounded-lg font-bold transition">
             Upgrade Credits
           </button>
         </div>

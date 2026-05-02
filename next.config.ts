@@ -14,7 +14,7 @@ const withPWA = withPWAInit({
         cacheName: 'google-fonts',
         expiration: {
           maxEntries: 10,
-          maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
+          maxAgeSeconds: 60 * 60 * 24 * 365,
         },
       },
     },
@@ -25,7 +25,7 @@ const withPWA = withPWAInit({
         cacheName: 'static-images',
         expiration: {
           maxEntries: 64,
-          maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days
+          maxAgeSeconds: 60 * 60 * 24 * 30,
         },
       },
     },
@@ -36,7 +36,7 @@ const withPWA = withPWAInit({
         cacheName: 'next-static',
         expiration: {
           maxEntries: 64,
-          maxAgeSeconds: 60 * 60 * 24, // 24 hours
+          maxAgeSeconds: 60 * 60 * 24,
         },
       },
     },
@@ -57,6 +57,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  turbopack: {},
 }
 
 export default withPWA(nextConfig)

@@ -21,6 +21,12 @@
   --input: #e4e4e7;
   --ring: #10b981;
   --radius: 0.75rem;
+
+  /* Forge Identity Colors */
+  --forge-gold: #D4AF37;
+  --forge-gold-light: #F59E0B;
+  --forge-gold-dark: #B8860B;
+  --forge-green: #10B981;
 }
 
 .dark {
@@ -30,8 +36,8 @@
   --card-foreground: #fafafa;
   --popover: #050505;
   --popover-foreground: #fafafa;
-  --primary: #10b981;
-  --primary-foreground: #ffffff;
+  --primary: #D4AF37;
+  --primary-foreground: #050505;
   --secondary: #121212;
   --secondary-foreground: #fafafa;
   --muted: #121212;
@@ -42,7 +48,7 @@
   --destructive-foreground: #fafafa;
   --border: #1a1a1a;
   --input: #1a1a1a;
-  --ring: #10b981;
+  --ring: #D4AF37;
 }
 
 @theme inline {
@@ -65,11 +71,20 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  --color-forge-gold: var(--forge-gold);
+  --color-forge-gold-light: var(--forge-gold-light);
+  --color-forge-gold-dark: var(--forge-gold-dark);
+  --color-forge-green: var(--forge-green);
+
+  --font-heading: "Plus Jakarta Sans", var(--font-sans);
   
   --radius-xl: calc(var(--radius) + 4px);
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
+
+  --shadow-gold-glow: 0 0 20px -5px rgba(212, 175, 55, 0.3);
 }
 
 * {
@@ -81,6 +96,10 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
 }
 
 /* Custom scrollbar */
@@ -111,7 +130,7 @@ body {
 }
 
 .premium-gradient {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(135deg, var(--forge-gold) 0%, var(--forge-gold-light) 100%);
 }
 
 .premium-card {
@@ -122,5 +141,11 @@ body {
 
 .premium-card:hover {
   border-color: var(--primary);
-  box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+.gold-text-gradient {
+  background: linear-gradient(to right, var(--forge-gold), var(--forge-gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

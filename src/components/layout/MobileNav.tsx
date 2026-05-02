@@ -57,7 +57,7 @@ export function MobileNav() {
             href={route.href}
             className={cn(
               "relative flex flex-col items-center justify-center transition-colors duration-200",
-              pathname === route.href ? "text-emerald-500" : "text-zinc-500"
+              pathname === route.href ? "text-forge-gold" : "text-zinc-500"
             )}
           >
             <route.icon className="w-6 h-6" />
@@ -65,7 +65,7 @@ export function MobileNav() {
             {pathname === route.href && (
               <motion.div
                 layoutId="active-bottom-nav"
-                className="absolute -top-1 w-8 h-1 bg-emerald-500 rounded-full"
+                className="absolute -top-1 w-8 h-1 bg-forge-gold rounded-full"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
               />
