@@ -45,6 +45,8 @@ export {
   scoreAndSortLeads,
   getScoreStatistics,
 } from './scoring'
+export { LeadScoringService } from './lead-scoring'
+export type { ScoringFactors } from './lead-scoring'
 
 // Pipeline
 export type { PipelineConfig, PipelineResult } from './pipeline'

@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
-import { LeadScoringService } from '@/lib/data/lead-scoring';
+import { LeadScoringService } from '@/lib/data';
 import { Lead } from '@/types';
 
 /**
  * GET /api/leads/high-value
  * Fetches high-value leads (score > 70) for dashboard alerts
  */
-export async function GET(request: Request) {
+export async function GET() {
   try {
     // In a real implementation, we would query Supabase here
     // const { data: leads, error } = await supabase
@@ -39,8 +39,9 @@ export async function GET(request: Request) {
     ];
 
     return NextResponse.json({ success: true, data: mockHighValueLeads });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    return NextResponse.json({ success: false, error: errorMessage }, { status: 500 });
   }
 }
 
@@ -63,7 +64,8 @@ export async function POST(request: Request) {
     // await supabase.from('leads').update({ score: result.finalScore, notes: result.qualitativeAnalysis }).eq('id', lead.id);
 
     return NextResponse.json({ success: true, data: result });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    return NextResponse.json({ success: false, error: errorMessage }, { status: 500 });
   }
 }

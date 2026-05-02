@@ -49,9 +49,10 @@ CREATE TABLE IF NOT EXISTS public.leads (
   
   -- Basic Info
   name TEXT NOT NULL,
-  email TEXT NOT NULL,
+  email TEXT,
   phone TEXT,
   company TEXT NOT NULL,
+  domain TEXT,
   job_title TEXT,
   website TEXT,
   location TEXT,
@@ -62,18 +63,36 @@ CREATE TABLE IF NOT EXISTS public.leads (
   employee_count INTEGER,
   annual_revenue BIGINT,
   
+  -- Online Presence & Tech
+  google_rating FLOAT,
+  google_review_count INTEGER,
+  tech_stack TEXT[] DEFAULT '{}',
+  has_outdated_tech BOOLEAN DEFAULT FALSE,
+  tech_issues TEXT[] DEFAULT '{}',
+  
+  -- Marketing Signals
+  organic_traffic INTEGER,
+  ad_spend INTEGER,
+  
   -- Scoring & Status
   score INTEGER NOT NULL DEFAULT 0,
+  score_breakdown JSONB DEFAULT '{}',
   status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'contacted', 'qualified', 'proposal', 'negotiation', 'won', 'lost')),
   source TEXT NOT NULL CHECK (source IN ('google_places', 'apollo', 'linkedin', 'builtwith', 'semrush', 'manual', 'referral')),
   tags TEXT[] DEFAULT '{}',
   
   -- Engagement
   notes TEXT,
+  contacts JSONB DEFAULT '[]',
   last_contacted_at TIMESTAMPTZ,
   conversion_intent BOOLEAN DEFAULT FALSE,
   
+  -- Metadata
+  metadata JSONB DEFAULT '{}',
+  
   -- Timestamps
+  discovered_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  enriched_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

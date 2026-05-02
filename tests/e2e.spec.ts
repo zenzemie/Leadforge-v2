@@ -94,9 +94,10 @@ test.describe('Performance Tests', () => {
   });
 
   test('should have no layout shift', async ({ page }) => {
-    await page.goto('/', { waitUntil: ' ' });
+    await page.goto('/', { waitUntil: 'networkidle' });
     
     const layoutShift = await page.evaluate(() => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return (performance as any).getEntriesByType('layout-shift')[0]?.value || 0;
     });
     

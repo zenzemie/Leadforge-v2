@@ -1,13 +1,11 @@
 import Link from 'next/link'
 import { 
   BookOpen, 
-  LifeBuoy, 
   Activity, 
   Search, 
   MessageSquare, 
   ChevronRight,
-  ShieldAlert,
-  Clock
+  ShieldAlert
 } from 'lucide-react'
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { Header } from "@/components/layout/Header";
@@ -18,6 +16,7 @@ export default function SupportPage() {
       <Header title="Support & Help Center" />
       <div className="space-y-8 animate-in fade-in duration-500">
         <p className="text-zinc-400">Get the most out of LeadForge AI with our resources and direct support.</p>
+      </div>
 
       {/* Quick Search */}
       <div className="relative group">
@@ -138,7 +137,6 @@ export default function SupportPage() {
           ))}
         </div>
       </div>
-    </div>
     </DashboardLayout>
   )
 }

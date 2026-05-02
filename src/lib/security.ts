@@ -113,7 +113,7 @@ export async function authenticateRequest(
       },
       error: null,
     };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Auth error:', err);
     return { user: null, error: 'Authentication failed' };
   }
@@ -254,7 +254,7 @@ export function sanitizeInput(input: string): string {
 /**
  * Validate required fields in request body
  */
-export function validateRequired<T extends Record<string, any>>(
+export function validateRequired<T extends Record<string, unknown>>(
   body: T,
   requiredFields: (keyof T)[]
 ): { valid: boolean; missing: string[] } {
@@ -265,14 +265,14 @@ export function validateRequired<T extends Record<string, any>>(
   
   return {
     valid: missing.length === 0,
-    missing,
+    missing: missing.map(String),
   };
 }
 
 /**
  * Validate request body is an object (not array, not primitive)
  */
-export function isValidJsonObject(body: any): boolean {
+export function isValidJsonObject(body: unknown): boolean {
   return body !== null && typeof body === 'object' && !Array.isArray(body);
 }
 
@@ -356,10 +356,10 @@ export function checkRateLimit(
  * Rate limit middleware wrapper
  */
 export function withRateLimit(
-  handler: (request: NextRequest, ...args: any[]) => Promise<NextResponse>,
+  handler: (request: NextRequest, ...args: unknown[]) => Promise<NextResponse>,
   config: RateLimitConfig
 ) {
-  return async (request: NextRequest, ...args: any[]) => {
+  return async (request: NextRequest, ...args: unknown[]) => {
     // Use user ID if authenticated, otherwise use IP
     const identifier = request.headers.get('x-user-id') || 
                       request.headers.get('x-forwarded-for') || 
@@ -429,8 +429,8 @@ export function errorResponse(
  * Generic error handler for route handlers
  */
 export function handleRouteError(
-  error: any,
-  request: Request
+  error: unknown,
+  _request: Request
 ): NextResponse {
   console.error('Route error:', error);
   
@@ -458,7 +458,7 @@ export async function auditLog(
   resourceType: string,
   resourceId: string | null,
   userId: string | null,
-  metadata?: Record<string, any>
+  metadata?: Record<string, unknown>
 ): Promise<void> {
   try {
     const supabase = getServiceClient();
@@ -534,7 +534,7 @@ export const SECURITY_HEADERS = {
 // EXPORTS
 // ==============================================================================
 
-export default {
+const SecurityUtils = {
   // Auth
   authenticateRequest,
   requireAuth,
@@ -574,3 +574,5 @@ export default {
   // Security Headers
   SECURITY_HEADERS,
 };
+
+export default SecurityUtils;
