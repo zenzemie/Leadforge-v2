@@ -42,18 +42,15 @@ export class BuiltWithClient {
    * Get technology profile for a domain
    */
   async getTechProfile(domain: string): Promise<BuiltWithTechProfile | null> {
-    const response = await fetch(`${this.baseUrl}/api.json`, {
-      method: 'GET',
-      headers: {
-        'Authorization': `Bearer ${this.apiKey}`,
-      },
-      params: {
-        KEY: this.apiKey,
-        d: domain,
-        MEDIUM: '1',
-        TOP: '1',
-      },
-    })
+    const response = await fetch(
+      `${this.baseUrl}/api.json?KEY=${this.apiKey}&d=${domain}&MEDIUM=1&TOP=1`,
+      {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${this.apiKey}`,
+        },
+      }
+    )
 
     if (!response.ok) {
       console.error(`BuiltWith API failed: ${response.statusText}`)
@@ -72,12 +69,12 @@ export class BuiltWithClient {
     // Categorize technologies
     const summary = {
       cms: this.extractCategory(techniques, ['Content Management', 'WordPress', 'Shopify', 'Wix']),
-      analytics: this.extractCategory(techniques, ['Analytics', 'Tag Manager']),
+      analytics: this.extractCategoryArray(techniques, ['Analytics', 'Tag Manager']),
       crm: this.extractCategory(techniques, ['CRM']),
-      paymentProcessors: this.extractCategory(techniques, ['Payment Processor', 'Ecommerce', 'Payments']),
-      marketingTools: this.extractCategory(techniques, ['Marketing', 'Email', 'Chat']),
-      frameworks: this.extractCategory(techniques, ['JavaScript', 'Web Framework']),
-      javascriptFrameworks: this.extractCategory(techniques, ['JavaScript Framework']),
+      paymentProcessors: this.extractCategoryArray(techniques, ['Payment Processor', 'Ecommerce', 'Payments']),
+      marketingTools: this.extractCategoryArray(techniques, ['Marketing', 'Email', 'Chat']),
+      frameworks: this.extractCategoryArray(techniques, ['JavaScript', 'Web Framework']),
+      javascriptFrameworks: this.extractCategoryArray(techniques, ['JavaScript Framework']),
     }
 
     return {

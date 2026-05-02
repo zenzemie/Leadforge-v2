@@ -3,7 +3,7 @@
  * Cleans, deduplicates, and standardizes lead data from multiple sources
  */
 
-import { normalizeDomain } from '../sources/semrush'
+import { normalizeDomain } from './sources/semrush'
 
 export interface NormalizedLead {
   // Identity
@@ -182,7 +182,7 @@ export function mergeLeads(leads: Partial<NormalizedLead>[]): NormalizedLead {
   const hasOutdatedTech = leads.some(l => l.hasOutdatedTech)
 
   // Use highest score
-  const maxScore = Math.max(...leads.map(l => l.score).filter(Boolean), 0)
+  const maxScore = Math.max(...leads.map(l => l.score || 0), 0)
 
   // Build merged location
   const location = {

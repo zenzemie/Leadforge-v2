@@ -7,6 +7,7 @@ import {
   LayoutDashboard, 
   Users, 
   Send, 
+  Rocket,
   BarChart3, 
   Settings
 } from "lucide-react";

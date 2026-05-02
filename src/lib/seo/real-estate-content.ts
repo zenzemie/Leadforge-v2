@@ -5,8 +5,38 @@
  * with psychological hooks and high-authority positioning.
  */
 
+export interface RealEstateMarket {
+  location: string;
+  city: string;
+  state: string;
+  metro: string;
+  tagline: string;
+  heroHeadline: string;
+  heroSubheadline: string;
+  marketStats: {
+    medianPrice: string;
+    avgCommission: string;
+    yearlyVolume: string;
+    leadSource: string;
+  };
+  painPoints: Array<{
+    title: string;
+    description: string;
+    icon: string;
+  }>;
+  valueProps: string[];
+  localProof: {
+    quote: string;
+    agent: string;
+    location: string;
+    stats: string;
+  };
+  neighborhoods: string[];
+  keywords: string[];
+}
+
 // Miami Real Estate Market
-export const miamiRealEstate = {
+export const miamiRealEstate: RealEstateMarket = {
   location: 'miami',
   city: 'Miami',
   state: 'FL',
@@ -60,7 +90,7 @@ export const miamiRealEstate = {
 }
 
 // NYC Real Estate Market
-export const nycRealEstate = {
+export const nycRealEstate: RealEstateMarket = {
   location: 'new-york',
   city: 'New York',
   state: 'NY',
@@ -114,7 +144,7 @@ export const nycRealEstate = {
 }
 
 // LA Real Estate Market
-export const laRealEstate = {
+export const laRealEstate: RealEstateMarket = {
   location: 'los-angeles',
   city: 'Los Angeles',
   state: 'CA',

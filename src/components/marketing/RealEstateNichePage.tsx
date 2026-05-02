@@ -116,11 +116,10 @@ export default function RealEstateNichePage({ locationSlug }: RealEstateNichePag
               <h1 className="text-5xl md:text-7xl font-black mb-6 leading-[0.9] tracking-tight">
                 {market.heroHeadline.split('\n').map((line, i) => (
                   <span key={i}>
-                    {i === 1 && <span className="text-forge-gold">}</span>}
+                    {i === 1 ? <span className="text-forge-gold">{line}</span> : line}
                     <br />
                   </span>
                 ))}
-                <span className="text-forge-gold">{market.heroHeadline.split('\n')[0]}</span>
               </h1>
               
               <p className="text-xl text-zinc-400 mb-10 max-w-xl leading-relaxed">

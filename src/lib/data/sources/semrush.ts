@@ -42,18 +42,18 @@ export class SEMrushClient {
    * Get domain ranks and traffic metrics
    */
   async getDomainRanks(domain: string): Promise<SEMrushDomainReport> {
-    const response = await fetch(this.baseUrl, {
+    const params = new URLSearchParams({
+      key: this.apiKey,
+      type: 'domain_ranks',
+      domain,
+      display_limit: '10',
+      display_offset: '0',
+      fields: 'Domain,Rank,Organic_traffic,Organic_keywords,Ad_traffic,Ad_keywords',
+    })
+    const response = await fetch(`${this.baseUrl}?${params.toString()}`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
-      },
-      params: {
-        key: this.apiKey,
-        type: 'domain_ranks',
-        domain,
-        display_limit: 10,
-        display_offset: 0,
-        fields: 'Domain,Rank,Organic_traffic,Organic_keywords,Ad_traffic,Ad_keywords',
       },
     })
 
@@ -86,17 +86,17 @@ export class SEMrushClient {
     estimatedAdSpend: number
     topPaidKeywords: SEMrushDomainReport['topPaidKeywords']
   }> {
-    const response = await fetch(this.baseUrl, {
+    const params = new URLSearchParams({
+      key: this.apiKey,
+      type: 'domain_adwords',
+      domain,
+      display_limit: '10',
+      fields: 'Phrase,Position,Search Volume,Cpc',
+    })
+    const response = await fetch(`${this.baseUrl}?${params.toString()}`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
-      },
-      params: {
-        key: this.apiKey,
-        type: 'domain_adwords',
-        domain,
-        display_limit: 10,
-        fields: 'Phrase,Position,Search Volume,Cpc',
       },
     })
 
@@ -135,17 +135,17 @@ export class SEMrushClient {
    * Get organic keywords
    */
   async getOrganicKeywords(domain: string): Promise<SEMrushDomainReport['topOrganicKeywords']> {
-    const response = await fetch(this.baseUrl, {
+    const params = new URLSearchParams({
+      key: this.apiKey,
+      type: 'domain_organic',
+      domain,
+      display_limit: '10',
+      fields: 'Phrase,Position,Search Volume',
+    })
+    const response = await fetch(`${this.baseUrl}?${params.toString()}`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
-      },
-      params: {
-        key: this.apiKey,
-        type: 'domain_organic',
-        domain,
-        display_limit: 10,
-        fields: 'Phrase,Position,Search Volume',
       },
     })
 

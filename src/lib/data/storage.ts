@@ -158,8 +158,7 @@ export async function getLeads(filters: LeadFilters): Promise<StoredLead[]> {
 
   query = query
     .order('score', { ascending: false })
-    .limit(filters.limit || 50)
-    .offset(filters.offset || 0)
+    .range(filters.offset || 0, (filters.offset || 0) + (filters.limit || 50) - 1)
 
   const { data, error } = await query
 

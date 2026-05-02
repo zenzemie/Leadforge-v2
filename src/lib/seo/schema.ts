@@ -131,7 +131,7 @@ export function generateOGTags(config: {
 }
 
 // Generate keywords string
-export function generateKeywords(mainKeywords: string[], longTail: string[]): string {
+export function generateKeywords(mainKeywords: readonly string[], longTail: readonly string[]): string {
   return [...mainKeywords, ...longTail].join(', ')
 }
 
